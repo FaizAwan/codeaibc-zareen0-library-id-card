@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library ID Card — Member Card Banayein Aur Books Issue Record Rakhein</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f7f3ea;color:#2b2118;line-height:1.6}
+header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 12px #0001;z-index:9}
+.logo{font-size:23px;font-weight:900;color:#6b3a1f}.logo span{color:#c9a227}nav a{margin-left:16px;color:#333;text-decoration:none;font-weight:700}
+.hero{background:linear-gradient(120deg,#3d2110,#6b3a1f 60%,#96613a);color:#fff;padding:64px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15}.hero p{margin:16px 0;font-size:18px}.hero img{width:100%;height:320px;object-fit:cover;border-radius:18px}
+.btn{background:#c9a227;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:800;cursor:pointer;display:inline-block;text-decoration:none;margin:4px 4px 4px 0}
+.btn.brown{background:#6b3a1f}.btn.light{background:#fff;color:#6b3a1f}.btn.red{background:#c0392b;padding:8px 14px}.btn.small{padding:8px 14px}
+section{padding:52px 5%}.wrap{max-width:1150px;margin:auto}h2{font-size:32px;color:#6b3a1f;text-align:center}h3{color:#6b3a1f}
+.sub{text-align:center;color:#7a6a58;margin:8px 0 28px}.box{background:#fff;border-radius:16px;padding:22px;box-shadow:0 5px 18px #0001}
+.warn{background:#fff3cd;border:1px solid #e6c85a;border-radius:12px;padding:14px;margin:16px 0}
+input,select{width:100%;padding:12px;border:1px solid #e0d2bd;border-radius:9px;margin:6px 0 12px;font-family:inherit}
+label{font-weight:700;font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.sample{display:inline-block;background:#c0392b;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:800}
+#idCard{width:100%;max-width:430px;aspect-ratio:1.6;border-radius:18px;color:#fff;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 30px #0003;margin:auto}
+#idCard .lib{font-size:20px;font-weight:900;letter-spacing:.5px}#idCard .tag{font-size:12px;opacity:.9;letter-spacing:2px}
+#idCard .photo{position:absolute;right:22px;top:78px;width:88px;height:104px;background:#ffffff33;border:2px dashed #fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px}
+#idCard .fields{margin-top:26px;font-size:15px}#idCard .fields b{font-size:21px}
+#idCard .barcode{position:absolute;left:22px;right:22px;bottom:16px;height:34px;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 8px,transparent 8px 13px);opacity:.85;border-radius:4px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:11px;border-bottom:1px solid #efe3cf;text-align:left;font-size:14px}th{background:#6b3a1f;color:#fff}
+.badge{padding:2px 10px;border-radius:20px;font-size:12px;font-weight:800;color:#fff}.b-Issued{background:#e67e22}.b-Returned{background:#12936a}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:#fff;border-radius:14px;padding:18px;text-align:center;box-shadow:0 5px 18px #0001}.stat b{font-size:30px;color:#6b3a1f;display:block}
+footer{background:#3d2110;color:#f0e0cc;text-align:center;padding:32px 5%}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}nav{display:none}.hero img{height:230px}}
+@media print{header,.hero,section:not(#maker),footer,.no-print{display:none!important}body{background:#fff}section{padding:10px}.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo">Library <span>ID Card</span> 📚</div><nav><a href="#maker">Card Maker</a><a href="#members">Members</a><a href="#books">Book Issue</a><a href="#rules">Rules</a></nav></header>
+<div class="hero"><div><h1>Library ID Card — member card banayein aur books issue record rakhein</h1><p>Member ka ID card live banayein, members ki list rakhein, aur konsi book kis ko issue hui — sab ek jagah, asan Roman Urdu mein.</p><a class="btn light" href="#maker">Card Banana Shuru Karein</a><a class="btn" href="#books">Book Issue Record</a></div>
+<img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="Library ki books" onerror="this.src='https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80'"></div>
+
+<section id="maker"><div class="wrap"><h2>ID Card Maker (Demo)</h2><p class="sub">Form bharein, card live banta jayega. Print button se card print/PDF ho sakta hai.</p>
+<div class="warn"><b>Sample note:</b> Card par <span class="sample">SAMPLE</span> data pehle se hai. Asal CNIC number card par kabhi na likhein — sirf library member number likhein. Data sirf isi browser mein rehta hai, kahin upload nahi hota.</div>
+<div class="two"><div class="box no-print"><h3>Member Details</h3>
+<label>Library Name</label><input id="cLib" value="City Public Library (SAMPLE)">
+<label>Member Name</label><input id="cName" value="Ahmed Raza (SAMPLE)">
+<label>Class / Department</label><input id="cClass" value="Class 10 — Science">
+<label>Member Number</label><input id="cNo" value="LIB-2026-001">
+<label>Expiry Date</label><input type="date" id="cExp" value="2027-12-31">
+<label>Card Color</label><select id="cColor"><option value="linear-gradient(120deg,#6b3a1f,#96613a)">Brown</option><option value="linear-gradient(120deg,#173a8a,#2f6fd6)">Blue</option><option value="linear-gradient(120deg,#0b6e4f,#12936a)">Green</option><option value="linear-gradient(120deg,#7b1d12,#c0392b)">Maroon</option><option value="linear-gradient(120deg,#3a2a6b,#6a4fd0)">Purple</option></select>
+<button class="btn brown" onclick="window.print()">🖨 Card Print Karein</button>
+<button class="btn" onclick="addFromCard()">Is Member Ko List Mein Add Karein</button>
+<p id="cMsg" style="color:#12936a;font-weight:700"></p></div>
+<div><div id="idCard"></div><p style="text-align:center;color:#7a6a58;font-size:13px;margin-top:10px">Card ka front preview — photo ki jagah par asal card mein member ki photo lagegi.</p></div>
+</div></div></section>
+<section id="members" style="background:#f3e8d5"><div class="wrap"><h2>Member List Demo</h2><p class="sub">Members add, search aur delete karein — data sirf isi browser mein (localStorage) save hota hai.</p>
+<div class="stats"><div class="stat"><b id="stMembers">0</b>Total Members</div><div class="stat"><b id="stIssued">0</b>Books Issued</div><div class="stat"><b id="stReturned">0</b>Books Returned</div></div>
+<div class="box"><div class="row"><div><label>Member Name</label><input id="mName" placeholder="Naam"></div>
+<div><label>Class / Department</label><input id="mClass" placeholder="Class 9 / Urdu Dept"></div>
+<div><label>Member Number</label><input id="mNo" placeholder="LIB-2026-002"></div></div>
+<button class="btn brown" onclick="addMember()">Member Add Karein</button> <span id="mMsg" style="color:#12936a;font-weight:700"></span>
+<label style="display:block;margin-top:14px">Search Member</label><input id="mQ" placeholder="Naam ya number search karein..." oninput="renderMembers()">
+<div style="overflow-x:auto"><table><thead><tr><th>Member</th><th>Class / Department</th><th>Member No</th><th>Action</th></tr></thead><tbody id="mBody"></tbody></table></div></div></div></section>
+
+<section id="books"><div class="wrap"><h2>Book Issue / Return Demo</h2><p class="sub">Konsi book kis member ko gayi, due date kab hai — record yahan rakhein.</p>
+<div class="box"><div class="row"><div><label>Book Title</label><input id="bkTitle" placeholder="Misal: Urdu Adab ki Tareekh"></div>
+<div><label>Member Name</label><input id="bkMember" placeholder="Member ka naam"></div>
+<div><label>Due Date (wapis ki tareekh)</label><input type="date" id="bkDue"></div>
+<div><label>Status</label><select id="bkStatus"><option>Issued</option><option>Returned</option></select></div></div>
+<button class="btn brown" onclick="addBook()">Record Add Karein</button> <span id="bkMsg" style="color:#12936a;font-weight:700"></span>
+<div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>Book</th><th>Member</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="bkBody"></tbody></table></div></div></div></section>
+
+<section id="rules" style="background:#f3e8d5"><div class="wrap"><h2>Library Rules Aur Timings <span class="sample">SAMPLE</span></h2><p class="sub">Har library ke apne rules hote hain — ye aam misal hai.</p>
+<div class="two"><div class="box"><h3>📜 Rules</h3><ul style="margin:10px 0 0 18px">
+<li>Ek member ek waqt mein zyada se zyada 2 books le sakta hai.</li>
+<li>Book 14 din ke andar wapis karein, dair par late fee lag sakti hai.</li>
+<li>Book par likhna, page pharna mana hai — nuqsan par qeemat deni hogi.</li>
+<li>Library mein khamoshi rakhein, mobile silent par rakhein.</li>
+<li>ID card baghair book issue nahi hogi.</li>
+<li>Card kho jaye to foran librarian ko batayein.</li></ul></div>
+<div class="box"><h3>🕐 Timings (Sample)</h3><table style="margin-top:10px"><tr><th>Din</th><th>Waqt</th></tr>
+<tr><td>Monday – Friday</td><td>9:00 AM – 8:00 PM</td></tr><tr><td>Saturday</td><td>10:00 AM – 4:00 PM</td></tr><tr><td>Sunday</td><td>Band (Closed)</td></tr></table>
+<p style="margin-top:10px;font-size:14px;color:#7a6a58">Asal timings apni library se confirm karein.</p></div></div></div></section>
+<footer><p><b>Library ID Card</b> — member card banayein aur books issue record rakhein.</p><p>Sample/demo website — data sirf aap ke browser mein, asal CNIC card par na likhein.</p></footer>
+<script>
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+const CF=['cLib','cName','cClass','cNo','cExp','cColor'];
+function renderCard(){const v={};CF.forEach(id=>v[id]=document.getElementById(id).value);
+ const card=document.getElementById('idCard');card.style.background=v.cColor;
+ card.innerHTML=`<div class="lib">📚 ${esc(v.cLib)||'Library'}</div><div class="tag">MEMBER ID CARD</div><div class="photo">👤</div><div class="fields"><b>${esc(v.cName)||'Member Name'}</b><br>${esc(v.cClass)}<br>Member No: ${esc(v.cNo)}<br>Expiry: ${esc(v.cExp)}</div><div class="barcode"></div>`;}
+CF.forEach(id=>document.getElementById(id).addEventListener('input',renderCard));renderCard();
+const sampleMembers=[{n:'Ahmed Raza (SAMPLE)',c:'Class 10 — Science',no:'LIB-2026-001'},{n:'Fatima Noor (SAMPLE)',c:'Class 9 — Arts',no:'LIB-2026-002'},{n:'Bilal Hussain (SAMPLE)',c:'Urdu Department',no:'LIB-2026-003'}];
+const sampleBooks=[{t:'Urdu Adab ki Tareekh (SAMPLE)',m:'Ahmed Raza (SAMPLE)',d:'2027-01-10',s:'Issued'},{t:'Physics Class 10 (SAMPLE)',m:'Fatima Noor (SAMPLE)',d:'2027-01-05',s:'Returned'}];
+let members,books;
+try{members=JSON.parse(localStorage.getItem('libMembersV1'))||sampleMembers}catch(e){members=sampleMembers}
+try{books=JSON.parse(localStorage.getItem('libBooksV1'))||sampleBooks}catch(e){books=sampleBooks}
+function save(){localStorage.setItem('libMembersV1',JSON.stringify(members));localStorage.setItem('libBooksV1',JSON.stringify(books))}
+function stats(){document.getElementById('stMembers').textContent=members.length;document.getElementById('stIssued').textContent=books.filter(b=>b.s==='Issued').length;document.getElementById('stReturned').textContent=books.filter(b=>b.s==='Returned').length}
+function renderMembers(){const q=document.getElementById('mQ').value.toLowerCase();
+ const list=members.map((m,i)=>({...m,i})).filter(m=>!q||m.n.toLowerCase().includes(q)||m.no.toLowerCase().includes(q));
+ document.getElementById('mBody').innerHTML=list.length?list.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.c)}</td><td>${esc(m.no)}</td><td><button class="btn red small" onclick="delMember(${m.i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="4">Koi member nahi mila.</td></tr>';stats();}
+function addMember(){const n=document.getElementById('mName').value.trim(),c=document.getElementById('mClass').value.trim(),no=document.getElementById('mNo').value.trim();
+ if(!n||!no){document.getElementById('mMsg').textContent='Naam aur member number likhein.';return}
+ members.unshift({n,c,no});save();renderMembers();document.getElementById('mName').value='';document.getElementById('mClass').value='';document.getElementById('mNo').value='';document.getElementById('mMsg').textContent='✓ Member add ho gaya.'}
+function addFromCard(){const n=document.getElementById('cName').value.trim(),c=document.getElementById('cClass').value.trim(),no=document.getElementById('cNo').value.trim();
+ if(members.some(m=>m.no===no)){document.getElementById('cMsg').textContent='Ye member number pehle se list mein hai.';return}
+ members.unshift({n,c,no});save();renderMembers();document.getElementById('cMsg').textContent='✓ Member list mein add ho gaya.'}
+function delMember(i){members.splice(i,1);save();renderMembers()}
+function renderBooks(){document.getElementById('bkBody').innerHTML=books.length?books.map((b,i)=>`<tr><td>${esc(b.t)}</td><td>${esc(b.m)}</td><td>${esc(b.d)}</td><td><span class="badge b-${b.s}">${b.s}</span></td><td><button class="btn brown small" onclick="toggleBook(${i})">${b.s==='Issued'?'Return Karein':'Dobara Issue'}</button> <button class="btn red small" onclick="delBook(${i})">Delete</button></td></tr>`).join(''):'<tr><td colspan="5">Koi record nahi.</td></tr>';stats();}
+function addBook(){const t=document.getElementById('bkTitle').value.trim(),m=document.getElementById('bkMember').value.trim(),d=document.getElementById('bkDue').value;
+ if(!t||!m){document.getElementById('bkMsg').textContent='Book title aur member naam likhein.';return}
+ books.unshift({t,m,d:d||'—',s:document.getElementById('bkStatus').value});save();renderBooks();document.getElementById('bkTitle').value='';document.getElementById('bkMember').value='';document.getElementById('bkMsg').textContent='✓ Record add ho gaya.'}
+function toggleBook(i){books[i].s=books[i].s==='Issued'?'Returned':'Issued';save();renderBooks()}
+function delBook(i){books.splice(i,1);save();renderBooks()}
+renderMembers();renderBooks();
+</script></body></html>
